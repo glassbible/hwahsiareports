@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>華夏玻璃 5年策略展望 2026–2030</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* ===== CSS Variables (theming) ===== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #1e40af;
+      --accent2: #0891b2;
+      --accent-light: #dbeafe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface2: #334155;
+      --border: #475569;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-light: #1e3a5f;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .page-wrapper { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0891b2 60%, #06b6d4 100%);
+      color: white;
+      padding: 3.5rem 0 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+    .hero-meta { font-size: 0.82rem; opacity: 0.75; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.5rem; }
+    .hero .subtitle { font-size: 1.1rem; opacity: 0.88; margin-bottom: 1rem; }
+    .hero-badges { margin-top: 1.25rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: rgba(255,255,255,0.2); border-radius: 100px;
+      padding: 0.3rem 0.9rem; font-size: 0.8rem; font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ===== Theme toggle ===== */
+    .theme-toggle {
+      position: fixed; top: 1rem; right: 1rem; z-index: 100;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.4rem 0.9rem;
+      cursor: pointer; font-size: 0.85rem; color: var(--text);
+      box-shadow: var(--shadow); transition: all 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .theme-toggle:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+
+    /* ===== Sections ===== */
+    .report-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .report-section h2 {
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--accent); margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent-light);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .report-section h3 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 0.5rem; color: var(--text); }
+    .report-section p { margin-bottom: 0.85rem; color: var(--text); }
+    .report-section p:last-child { margin-bottom: 0; }
+    .report-section ul { padding-left: 1.5rem; margin-bottom: 0.85rem; }
+    .report-section li { margin-bottom: 0.4rem; }
+
+    /* ===== Stat Cards ===== */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .stat-card {
+      background: var(--surface2); border-radius: var(--radius-sm);
+      padding: 1.25rem; text-align: center;
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-change { font-size: 0.85rem; margin-top: 0.3rem; font-weight: 600; }
+    .stat-change.up { color: var(--success); }
+    .stat-change.down { color: var(--danger); }
+
+    /* ===== Tables ===== */
+    .table-wrapper { overflow-x: auto; margin: 1rem 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: var(--accent); color: white; }
+    th { padding: 0.75rem 1rem; text-align: left; font-weight: 600; }
+    td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--surface2); }
+    tbody tr:hover { background: var(--accent-light); }
+    td.highlight { font-weight: 700; color: var(--accent); }
+
+    /* ===== Charts ===== */
+    .chart-container {
+      position: relative;
+      margin: 1.5rem 0;
+      background: var(--surface2);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+    }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.25rem; }
+
+    /* ===== Callout ===== */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1rem 0;
+    }
+    .callout.success { border-color: var(--success); background: #f0fdf4; }
+    .callout.warning { border-color: var(--warning); background: #fffbeb; }
+    .callout.danger  { border-color: var(--danger);  background: #fef2f2; }
+    [data-theme="dark"] .callout { background: var(--accent-light); }
+    [data-theme="dark"] .callout.success { background: #052e16; }
+    [data-theme="dark"] .callout.warning { background: #1c1400; }
+    [data-theme="dark"] .callout.danger  { background: #1c0404; }
+
+    /* ===== Pillar Cards ===== */
+    .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .pillar-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      background: var(--surface2);
+      border-top: 4px solid var(--accent);
+    }
+    .pillar-card .pillar-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .pillar-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .pillar-card p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+    /* ===== Timeline ===== */
+    .timeline { position: relative; padding-left: 1.75rem; margin: 1.25rem 0; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 1.25rem; }
+    .timeline-item::before {
+      content: ''; position: absolute;
+      left: -1.75rem; top: 6px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+    }
+    .timeline-item .year { font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .timeline-item h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .timeline-item p { font-size: 0.87rem; color: var(--text-muted); margin: 0; }
+
+    /* ===== SWOT ===== */
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
+    .swot-card { border-radius: var(--radius-sm); padding: 1.25rem; }
+    .swot-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.05em; }
+    .swot-card ul { padding-left: 1.2rem; margin: 0; }
+    .swot-card li { font-size: 0.87rem; margin-bottom: 0.35rem; }
+    .swot-s { background: #f0fdf4; border: 1px solid #86efac; }
+    .swot-s h4 { color: #16a34a; }
+    .swot-w { background: #fef2f2; border: 1px solid #fca5a5; }
+    .swot-w h4 { color: #dc2626; }
+    .swot-o { background: #eff6ff; border: 1px solid #93c5fd; }
+    .swot-o h4 { color: #1d4ed8; }
+    .swot-t { background: #fffbeb; border: 1px solid #fcd34d; }
+    .swot-t h4 { color: #d97706; }
+    [data-theme="dark"] .swot-s { background: #052e16; border-color: #166534; }
+    [data-theme="dark"] .swot-w { background: #1c0404; border-color: #7f1d1d; }
+    [data-theme="dark"] .swot-o { background: #1e3a5f; border-color: #1e40af; }
+    [data-theme="dark"] .swot-t { background: #1c1400; border-color: #92400e; }
+
+    /* ===== Footer ===== */
+    .report-footer {
+      text-align: center; margin-top: 3rem;
+      padding-top: 1.5rem; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.82rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .chart-grid { grid-template-columns: 1fr; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 深色模式</button>
+
+<!-- Hero Header -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">華夏玻璃股份有限公司 · 策略研究部門 · 2026年3月</div>
+    <h1>華夏玻璃 5年策略展望</h1>
+    <div class="subtitle">2026–2030 企業成長路徑與市場機遇分析</div>
+    <div class="hero-badges">
+      <span class="badge">🏭 製造業</span>
+      <span class="badge">🍶 玻璃容器</span>
+      <span class="badge">🌏 全球出口</span>
+      <span class="badge">♻️ 永續發展</span>
+      <span class="badge">📅 2026–2030</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- Executive Summary -->
+  <section class="report-section">
+    <h2>📋 執行摘要</h2>
+    <p>
+      華夏玻璃股份有限公司（Hwa Hsia Glass Co., Ltd.）創立於1925年，是台灣最大的日用玻璃容器製造商，年營收約新台幣30億元，員工近700人，旗下擁有13家子公司，產品行銷澳洲、日本、韓國、美國、英國、法國等全球多個市場。
+    </p>
+    <p>
+      全球玻璃包裝市場正處於長期成長趨勢。受永續消費意識抬頭、塑膠限制法規加速推行、以及亞太地區中產消費崛起等多重利多驅動，全球玻璃包裝市場規模預計從2025年的707億美元成長至2030年的912億美元，年複合成長率（CAGR）達5%。
+    </p>
+    <p>
+      在此背景下，華夏玻璃擁有百年製造底蘊、完整的供應鏈體系與成熟的出口網絡，具備優越的競爭基礎。未來五年，公司應聚焦「永續轉型」、「智慧製造升級」、「高端客制化市場深耕」與「亞太市場拓展」四大核心方向，預估至2030年可達年營收新台幣40億元以上之目標。
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-number">NT$3B</div>
+        <div class="stat-label">目前年營收</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">NT$4B+</div>
+        <div class="stat-label">2030年目標營收</div>
+        <div class="stat-change up">▲ 預計成長 33%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5%</div>
+        <div class="stat-label">全球市場CAGR</div>
+        <div class="stat-change up">▲ 市場順風</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100年</div>
+        <div class="stat-label">企業歷史底蘊</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">420噸</div>
+        <div class="stat-label">日產量上限</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">29條</div>
+        <div class="stat-label">生產線數量</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <strong>核心論點：</strong>全球永續包裝趨勢為玻璃產業帶來百年來難得的市場機遇。華夏玻璃應把握此一黃金窗口，以「綠色製造」為品牌核心，加速高值化與國際化佈局。
+    </div>
+  </section>
+
+  <!-- Market Landscape -->
+  <section class="report-section">
+    <h2>🌍 全球市場環境分析</h2>
+    <p>
+      玻璃包裝市場正受益於多重結構性長期利多，形成強勁的需求驅動力。根據市場研究機構數據，全球玻璃包裝市場規模2025年已突破707億美元，並預計以每年5%的速度穩定成長，至2034年有望達到1,090億美元。
+    </p>
+
+    <div class="chart-container">
+      <canvas id="marketSizeChart"></canvas>
+    </div>
+
+    <h3>主要市場驅動因素</h3>
+    <ul>
+      <li><strong>永續消費意識：</strong>全球72%消費者偏好可回收或可重複使用包裝，玻璃為首選材質。</li>
+      <li><strong>塑膠管制法規加速：</strong>歐盟、法國等主要市場相繼立法限制一次性塑膠，推升玻璃需求。</li>
+      <li><strong>食品安全重視：</strong>92%美國消費者認為玻璃包裝對環境影響更低，並視玻璃為更安全的食品容器。</li>
+      <li><strong>亞太中產消費崛起：</strong>亞太地區為全球成長最快的玻璃包裝市場，為台灣出口商提供巨大機遇。</li>
+      <li><strong>精品化與個性化需求：</strong>葡萄酒、烈酒、高端飲料、美妝品牌對定制化玻璃瓶需求快速增加。</li>
+    </ul>
+
+    <div class="chart-grid">
+      <div class="chart-container">
+        <canvas id="driverChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <canvas id="regionChart"></canvas>
+      </div>
+    </div>
+
+    <h3>回收玻璃市場（關鍵機遇）</h3>
+    <p>
+      全球回收玻璃市場規模2024年超過33億美元，預計以6.8%的CAGR成長，2037年將達81億美元。回收玻璃（碎玻璃）每提高10%使用比例，可降低能耗約3%、減少碳排放約5%。這既是ESG合規的路徑，也是降低生產成本的機會。
+    </p>
+  </section>
+
+  <!-- 5-Year Revenue Forecast -->
+  <section class="report-section">
+    <h2>📈 五年財務展望（2026–2030）</h2>
+    <p>
+      基於全球玻璃包裝市場CAGR 5%、台灣出口市場拓展效益，以及公司產能優化與高附加值產品組合調整，預估華夏玻璃年營收可從目前的約新台幣30億元，以6–8%的年均成長率提升，至2030年突破新台幣40億元。
+    </p>
+
+    <div class="chart-container">
+      <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>年度</th>
+            <th>預估營收（億元NTD）</th>
+            <th>年成長率</th>
+            <th>關鍵驅動因素</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026（基準年）</td>
+            <td class="highlight">31.5</td>
+            <td>+5%</td>
+            <td>現有客戶深化、出口增長</td>
+          </tr>
+          <tr>
+            <td>2027</td>
+            <td class="highlight">33.5</td>
+            <td>+6.3%</td>
+            <td>亞太新市場開拓、高端定制產品比重提升</td>
+          </tr>
+          <tr>
+            <td>2028</td>
+            <td class="highlight">36.0</td>
+            <td>+7.5%</td>
+            <td>智慧製造效益顯現、ESG認證吸引國際品牌</td>
+          </tr>
+          <tr>
+            <td>2029</td>
+            <td class="highlight">38.5</td>
+            <td>+6.9%</td>
+            <td>新產線啟用、輕量化玻璃產品商業化</td>
+          </tr>
+          <tr>
+            <td>2030</td>
+            <td class="highlight">41.5</td>
+            <td>+7.8%</td>
+            <td>完整生態系布局、品牌國際化成果</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warning">
+      <strong>注意：</strong>以上財務預測基於公開市場數據與行業CAGR推算，屬情境規劃性預估，並非財務保證。實際結果將受原物料價格、匯率波動、全球需求變化等因素影響。
+    </div>
+  </section>
+
+  <!-- Strategic Pillars -->
+  <section class="report-section">
+    <h2>🏛️ 五大策略支柱</h2>
+    <p>未來五年，建議公司圍繞以下五大核心策略支柱進行資源配置與組織建設：</p>
+
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">♻️</div>
+        <h4>一、永續製造與ESG轉型</h4>
+        <p>提升回收玻璃使用比例、導入碳足跡管理、取得國際ESG認證，滿足歐盟與跨國品牌供應鏈要求。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🤖</div>
+        <h4>二、智慧製造與數位升級</h4>
+        <p>擴大AI品質檢測應用、導入MES系統、推進機械手臂自動化，提升良率與製造效率。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🌏</div>
+        <h4>三、亞太市場深耕拓展</h4>
+        <p>重點開發東南亞、印度市場，深化日韓客戶關係，建立亞太地區在地服務能力。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">🍾</div>
+        <h4>四、高端客制化產品升級</h4>
+        <p>擴大高端酒類、美妝、保健品等高價值客戶群，深化印刷、燙金、塗佈等後加工能力。</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">📱</div>
+        <h4>五、智慧玻璃與科技創新</h4>
+        <p>探索NFC、QR Code智慧玻璃包裝整合，協助客戶建立消費者互動體驗與追溯體系。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="report-section">
+    <h2>🗓️ 策略執行路線圖</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="year">2026 — 奠基年</div>
+        <h4>永續基礎建設與數位化啟動</h4>
+        <p>推動碳排放盤查、建立ESG報告框架；啟動AI視覺檢測系統導入；完成東南亞市場調研，鎖定越南、泰國等目標客戶。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2027 — 拓展年</div>
+        <h4>市場拓展與產品組合優化</h4>
+        <p>取得ISO 14001環境管理認證；東南亞首批客戶訂單落地；高端客制化產品銷售佔比提升至30%；推出輕量化玻璃產品系列。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2028 — 深化年</div>
+        <h4>智慧製造效益顯現</h4>
+        <p>MES系統全面上線，生產效率提升15%；回收玻璃使用比例達30%；與歐洲品牌建立長期供應商合作關係。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2029 — 突破年</div>
+        <h4>產能擴張與新市場突破</h4>
+        <p>新增第4座窯爐或提升現有窯爐效能；進入印度市場；智慧玻璃包裝解決方案商業化試點。</p>
+      </div>
+      <div class="timeline-item">
+        <div class="year">2030 — 躍升年</div>
+        <h4>品牌國際化與生態系完整</h4>
+        <p>全球出口比重超過45%；成為亞太區永續玻璃包裝首選品牌；年營收突破新台幣40億元目標。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWOT Analysis -->
+  <section class="report-section">
+    <h2>⚖️ SWOT 分析</h2>
+
+    <div class="swot-grid">
+      <div class="swot-card swot-s">
+        <h4>💪 優勢 Strengths</h4>
+        <ul>
+          <li>百年製造經驗，品質聲譽卓著</li>
+          <li>台灣最大日用玻璃容器製造商</li>
+          <li>完整子公司生態系（13家）</li>
+          <li>成熟的全球出口網絡</li>
+          <li>日產420噸、29條生產線規模優勢</li>
+          <li>完整後加工能力（印刷/燙金/塗佈）</li>
+        </ul>
+      </div>
+      <div class="swot-card swot-w">
+        <h4>⚠️ 劣勢 Weaknesses</h4>
+        <ul>
+          <li>玻璃製造能耗較高，碳足跡壓力大</li>
+          <li>傳統製造業數位化程度有待提升</li>
+          <li>相對大型跨國玻璃集團規模較小</li>
+          <li>客制化產品研發資源相對有限</li>
+          <li>品牌國際知名度仍有成長空間</li>
+        </ul>
+      </div>
+      <div class="swot-card swot-o">
+        <h4>🚀 機會 Opportunities</h4>
+        <ul>
+          <li>全球反塑膠浪潮帶動玻璃需求</li>
+          <li>亞太市場快速成長，CAGR居全球之冠</li>
+          <li>ESG供應鏈要求推升永續玻璃採購</li>
+          <li>高端食品飲料、美妝市場擴張</li>
+          <li>智慧包裝新興需求（NFC、AR體驗）</li>
+          <li>台灣地理位置有利亞太供應鏈佈局</li>
+        </ul>
+      </div>
+      <div class="swot-card swot-t">
+        <h4>🔴 威脅 Threats</h4>
+        <ul>
+          <li>原物料（砂石、天然氣）成本波動</li>
+          <li>中國玻璃廠低價競爭壓力</li>
+          <li>新型替代包裝材料（生物塑膠）崛起</li>
+          <li>台幣匯率波動影響出口競爭力</li>
+          <li>全球供應鏈重組帶來的不確定性</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Initiatives -->
+  <section class="report-section">
+    <h2>🎯 重點行動建議</h2>
+
+    <h3>短期優先項目（2026–2027）</h3>
+    <ul>
+      <li><strong>啟動ESG轉型計畫：</strong>完成碳排放基線盤查，設定2030年減碳目標（建議較2025年降低20%），並對外發布首份永續報告書。</li>
+      <li><strong>建立高端客戶拓展團隊：</strong>針對歐洲高端葡萄酒、精釀啤酒、高端美妝品牌設立專責業務小組。</li>
+      <li><strong>導入智能品質檢測：</strong>在現有CIM設備基礎上，引入AI視覺瑕疵檢測，目標良率提升至99.5%以上。</li>
+      <li><strong>東南亞市場調查：</strong>完成越南、泰國、印尼市場調研，評估是否設立當地業務據點或合作夥伴。</li>
+    </ul>
+
+    <h3>中長期核心投資（2028–2030）</h3>
+    <ul>
+      <li><strong>產能智慧化改造：</strong>投資新台幣3–5億元進行窯爐效能升級及MES系統整合，提升產能10–15%。</li>
+      <li><strong>輕量化玻璃技術研發：</strong>與學術機構或設備商合作開發輕量化玻璃技術，降低物流成本及碳排放。</li>
+      <li><strong>品牌國際化佈局：</strong>打造「Hwa Hsia Glass」國際品牌形象，參與Luxe Pack、Drinktec等國際展覽。</li>
+      <li><strong>智慧玻璃解決方案試點：</strong>與1–2家品牌客戶合作推出NFC智慧瓶蓋或QR Code防偽追溯解決方案。</li>
+    </ul>
+
+    <div class="callout">
+      <strong>優先資源配置建議：</strong>建議將年度資本支出的40%投入智慧製造升級，30%用於市場拓展（展覽、業務團隊），20%用於ESG相關基礎設施，10%用於研發創新。
+    </div>
+  </section>
+
+  <!-- Risk Management -->
+  <section class="report-section">
+    <h2>🛡️ 風險管理框架</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>風險項目</th>
+            <th>影響程度</th>
+            <th>發生機率</th>
+            <th>緩解策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>原物料成本上漲</td>
+            <td>高</td>
+            <td>中高</td>
+            <td>長期採購合約、提升回收玻璃比例</td>
+          </tr>
+          <tr>
+            <td>中國低價競爭</td>
+            <td>中高</td>
+            <td>高</td>
+            <td>聚焦高端客制化、強化品質與服務差異化</td>
+          </tr>
+          <tr>
+            <td>台幣升值影響出口</td>
+            <td>中</td>
+            <td>中</td>
+            <td>外匯避險工具、多幣別報價策略</td>
+          </tr>
+          <tr>
+            <td>能源價格波動</td>
+            <td>高</td>
+            <td>中</td>
+            <td>提升燃氣使用效率、評估再生能源導入</td>
+          </tr>
+          <tr>
+            <td>關鍵客戶集中風險</td>
+            <td>中高</td>
+            <td>低中</td>
+            <td>多元化客戶組合、目標任一客戶佔比不超過15%</td>
+          </tr>
+          <tr>
+            <td>人才流失與老化</td>
+            <td>中</td>
+            <td>中高</td>
+            <td>建立薪資競爭力、導入自動化減少人力依賴</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="report-section">
+    <h2>✅ 結論</h2>
+    <p>
+      華夏玻璃站在百年企業傳承的基礎上，正面臨全球永續包裝革命帶來的歷史性機遇。全球玻璃包裝市場的穩健成長、亞太地區的消費力崛起、以及品牌客戶對ESG供應鏈的強烈需求，共同為華夏玻璃的第二個百年奠定了強勁的順風基礎。
+    </p>
+    <p>
+      未來五年的關鍵在於：不只是「做更多玻璃」，而是「做更有價值的玻璃」——透過永續認證建立信任、透過智慧製造提升效率、透過高端市場深耕提升利潤率、透過品牌國際化開拓新藍海。
+    </p>
+    <p>
+      若能堅守此一策略方向，華夏玻璃有能力在2030年實現年營收突破新台幣40億元的目標，並確立在亞太地區永續玻璃包裝領域的領導地位，書寫屬於百年企業的新篇章。
+    </p>
+
+    <div class="callout success">
+      <strong>2030年願景：</strong>成為亞太地區最受信賴的永續玻璃容器合作夥伴，以百年品質、創新技術與綠色製造，為全球客戶創造獨特的包裝價值。
+    </div>
+  </section>
+
+  <div class="report-footer">
+    <p>本報告由 Claude AI 輔助生成 · 華夏玻璃股份有限公司 · 2026年3月</p>
+    <p style="margin-top: 0.4rem;">資料來源：Towards Packaging、Mordor Intelligence、Research Nester、公司公開資料</p>
+  </div>
+</div>
+
+<script>
+  // ===== Theme Toggle =====
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙 深色模式';
+      localStorage.setItem('theme', 'light');
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️ 淺色模式';
+      localStorage.setItem('theme', 'dark');
+    }
+  }
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️ 淺色模式';
+  }
+
+  // ===== Chart 1: Global Market Size =====
+  new Chart(document.getElementById('marketSizeChart'), {
+    type: 'line',
+    data: {
+      labels: ['2025', '2026', '2027', '2028', '2029', '2030', '2031', '2032', '2034'],
+      datasets: [{
+        label: '全球玻璃包裝市場規模（億美元）',
+        data: [707, 742, 779, 818, 859, 902, 947, 994, 1090],
+        backgroundColor: 'rgba(30, 64, 175, 0.12)',
+        borderColor: 'rgb(30, 64, 175)',
+        borderWidth: 3,
+        pointBackgroundColor: 'rgb(30, 64, 175)',
+        pointRadius: 5,
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: '全球玻璃包裝市場規模預測（2025–2034）',
+          font: { size: 14, weight: 'bold' }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 600,
+          title: { display: true, text: '市場規模（億美元）' }
+        }
+      }
+    }
+  });
+
+  // ===== Chart 2: Market Drivers =====
+  new Chart(document.getElementById('driverChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['永續消費意識', '食品安全需求', '法規驅動', '高端包裝需求', '其他'],
+      datasets: [{
+        data: [35, 25, 20, 15, 5],
+        backgroundColor: [
+          'rgba(30, 64, 175, 0.85)',
+          'rgba(8, 145, 178, 0.85)',
+          'rgba(16, 185, 129, 0.85)',
+          'rgba(245, 158, 11, 0.85)',
+          'rgba(148, 163, 184, 0.85)'
+        ],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' },
+        title: {
+          display: true,
+          text: '玻璃包裝市場主要驅動因素',
+          font: { size: 13, weight: 'bold' }
+        }
+      }
+    }
+  });
+
+  // ===== Chart 3: Regional Growth =====
+  new Chart(document.getElementById('regionChart'), {
+    type: 'bar',
+    data: {
+      labels: ['亞太地區', '北美', '歐洲', '拉丁美洲', '中東非洲'],
+      datasets: [{
+        label: '預估CAGR（%）',
+        data: [6.2, 4.5, 4.1, 5.5, 5.8],
+        backgroundColor: [
+          'rgba(30, 64, 175, 0.85)',
+          'rgba(8, 145, 178, 0.70)',
+          'rgba(8, 145, 178, 0.55)',
+          'rgba(8, 145, 178, 0.70)',
+          'rgba(8, 145, 178, 0.60)'
+        ],
+        borderRadius: 6,
+        borderWidth: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: '各地區玻璃包裝市場CAGR（2025–2030）',
+          font: { size: 13, weight: 'bold' }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 8,
+          title: { display: true, text: 'CAGR (%)' }
+        }
+      }
+    }
+  });
+
+  // ===== Chart 4: Revenue Forecast =====
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: ['2025\n（現況）', '2026', '2027', '2028', '2029', '2030\n（目標）'],
+      datasets: [
+        {
+          label: '台灣內銷（億元NTD）',
+          data: [18, 18.5, 19.2, 20.0, 20.8, 21.5],
+          backgroundColor: 'rgba(30, 64, 175, 0.85)',
+          borderRadius: 4,
+          borderWidth: 0,
+          stack: 'revenue'
+        },
+        {
+          label: '海外出口（億元NTD）',
+          data: [12, 13.0, 14.3, 16.0, 17.7, 20.0],
+          backgroundColor: 'rgba(8, 145, 178, 0.85)',
+          borderRadius: 4,
+          borderWidth: 0,
+          stack: 'revenue'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top' },
+        title: {
+          display: true,
+          text: '華夏玻璃營收預測（內銷 vs. 出口，2025–2030）',
+          font: { size: 14, weight: 'bold' }
+        }
+      },
+      scales: {
+        x: { stacked: true },
+        y: {
+          stacked: true,
+          beginAtZero: true,
+          max: 50,
+          title: { display: true, text: '億元 NTD' }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
